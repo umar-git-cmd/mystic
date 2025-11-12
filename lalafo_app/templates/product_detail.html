@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ products.product_name }}</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Roboto, sans-serif;
+            background-color: #f7f8fa;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .image-section {
+            width: 100%;
+            text-align: center;
+            background-color: #fafafa;
+        }
+
+        .image-section img {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+        }
+
+        .content {
+            padding: 25px 35px;
+        }
+
+        .product-name {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .price {
+            font-size: 24px;
+            font-weight: 600;
+            color: #00a859;
+            margin-bottom: 15px;
+        }
+
+        .info {
+            margin-bottom: 15px;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .description {
+            margin-top: 20px;
+            font-size: 16px;
+            color: #444;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .buttons a {
+            text-decoration: none;
+            color: white;
+            background-color: #00a859;
+            padding: 10px 20px;
+            border-radius: 6px;
+            transition: background-color 0.3s;
+        }
+
+        .buttons a:hover {
+            background-color: #008c4a;
+        }
+
+        .delete-btn {
+            background-color: #e63946;
+        }
+
+        .delete-btn:hover {
+            background-color: #c92332;
+        }
+
+        .footer-info {
+            font-size: 13px;
+            color: #888;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="image-section">
+        {% if products.image %}
+            <img src="{{ products.image.url }}" alt="{{ products.product_name }}">
+        {% else %}
+            <p style="padding: 40px; color: #999;">Фото отсутствует</p>
+        {% endif %}
+    </div>
+
+    <div class="content">
+        <p class="product-name">{{ products.product_name }}</p>
+        <p class="price">{{ products.price }} ₸</p>
+        <p class="info">📞 Контакты: {{ products.phone_number }}</p>
+
+        {% if products.product_type %}
+            <p class="info">⚙️ Состояние: <strong>Новый</strong></p>
+        {% else %}
+            <p class="info">⚙️ Состояние: <strong>Б/У</strong></p>
+        {% endif %}
+
+        <p class="description">{{ products.description }}</p>
+
+        <div class="footer-info">
+            Создано: {{ products.created_date }}
+        </div>
+
+        <div class="buttons">
+            <a href="{% url 'product_update' products.pk %}">✏️ Изменить</a>
+            <a href="{% url 'product_delete' products.pk %}" class="delete-btn">🗑️ Удалить</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

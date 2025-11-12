@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Категории - Lalafo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f5f5f5;
+        }
+
+        header {
+            background: #fff;
+            border-bottom: 1px solid #e5e5e5;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #7c3aed;
+        }
+
+        .search-bar {
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 14px 50px 14px 20px;
+            border: 2px solid #e5e5e5;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: #7c3aed;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin: 30px 0 20px;
+            color: #333;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .category-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid #e5e5e5;
+        }
+
+        .category-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            border-color: #7c3aed;
+        }
+
+        .category-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 15px;
+            background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+        .category-name {
+            font-size: 15px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .category-count {
+            font-size: 13px;
+            color: #999;
+        }
+
+        @media (max-width: 768px) {
+            .categories-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 12px;
+            }
+
+            .category-card {
+                padding: 15px;
+            }
+
+            .category-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">lalafo</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="search-bar">
+            <input type="text" placeholder="Поиск товаров и услуг">
+            <span class="search-icon">🔍</span>
+        </div>
+
+        <h1 class="page-title">Все категории</h1>
+
+        <div class="categories-grid" id="categoriesGrid">
+            <!-- Категории будут добавлены через JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        // Пример данных категорий (замените на ваши данные из Django)
+        const categories = [
+            { name: 'Транспорт', icon: '🚗', count: 15234 },
+            { name: 'Недвижимость', icon: '🏠', count: 8912 },
+            { name: 'Работа', icon: '💼', count: 5421 },
+            { name: 'Электроника', icon: '📱', count: 12456 },
+            { name: 'Одежда и обувь', icon: '👗', count: 9876 },
+            { name: 'Для дома', icon: '🛋️', count: 6543 },
+            { name: 'Детские товары', icon: '🍼', count: 4321 },
+            { name: 'Хобби и спорт', icon: '⚽', count: 3456 },
+            { name: 'Услуги', icon: '🔧', count: 7890 },
+            { name: 'Животные', icon: '🐕', count: 2345 },
+            { name: 'Бизнес', icon: '💰', count: 1987 },
+            { name: 'Красота', icon: '💄', count: 3210 }
+        ];
+
+        const grid = document.getElementById('categoriesGrid');
+
+        categories.forEach(category => {
+            const card = document.createElement('div');
+            card.className = 'category-card';
+            card.innerHTML = `
+                <div class="category-icon">${category.icon}</div>
+                <div class="category-name">${category.name}</div>
+                <div class="category-count">${category.count.toLocaleString('ru-RU')} объявлений</div>
+            `;
+            card.onclick = () => {
+                alert(`Переход в категорию: ${category.name}`);
+                // Здесь добавьте переход на страницу категории
+            };
+            grid.appendChild(card);
+        });
+
+        // Поиск по категориям
+        const searchInput = document.querySelector('.search-bar input');
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.category-card');
+
+            cards.forEach(card => {
+                const categoryName = card.querySelector('.category-name').textContent.toLowerCase();
+                if (categoryName.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
